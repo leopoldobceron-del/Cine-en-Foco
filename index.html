@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cine en Foco: críticas, clásicos, cine moderno, historia del cine y próximos estrenos." />
+  <title>Cine en Foco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Ir al inicio">
+      <span class="brand-mark">▶</span>
+      <span>CINE <strong>EN FOCO</strong></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+
+    <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+      <button data-view="inicio" class="nav-link active">Inicio</button>
+      <button data-view="criticas" class="nav-link">Críticas</button>
+      <button data-view="catalogo" class="nav-link">Retro y moderno</button>
+      <button data-view="historia" class="nav-link">Historia del cine</button>
+      <button data-view="estrenos" class="nav-link">Próximos estrenos</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="view active" id="inicio">
+      <div class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content reveal">
+          <p class="eyebrow">Crítica • Historia • Estrenos</p>
+          <h1>El cine cambia.<br><span>Las grandes historias permanecen.</span></h1>
+          <p>Descubre críticas, datos de taquilla, películas clásicas y modernas, y los próximos títulos que llegarán a la pantalla grande.</p>
+          <div class="hero-actions">
+            <button class="primary-btn" data-go="criticas">Ver críticas</button>
+            <button class="secondary-btn" data-go="historia">Explorar la historia</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="content-section intro-grid">
+        <article class="info-card reveal">
+          <span class="info-number">01</span>
+          <h2>Críticas claras</h2>
+          <p>Análisis de dirección, actuación, fotografía, música, ritmo e impacto cultural.</p>
+        </article>
+        <article class="info-card reveal">
+          <span class="info-number">02</span>
+          <h2>Del cine mudo al digital</h2>
+          <p>Una línea del tiempo interactiva para comprender cómo evolucionó el séptimo arte.</p>
+        </article>
+        <article class="info-card reveal">
+          <span class="info-number">03</span>
+          <h2>Lo que viene</h2>
+          <p>Fechas de estreno, adelantos y una selección visual de próximos lanzamientos.</p>
+        </article>
+      </section>
+    </section>
+
+    <section class="view" id="criticas">
+      <div class="page-heading">
+        <p class="eyebrow">Lo más nuevo</p>
+        <h1>Críticas destacadas</h1>
+        <p>Usa las flechas o desliza el carrusel. Selecciona una película para abrir su ficha completa.</p>
+      </div>
+
+      <section class="content-section">
+        <div class="carousel-shell">
+          <button class="carousel-arrow prev" data-carousel="reviews" aria-label="Anterior">‹</button>
+          <div class="carousel-track" id="reviewsCarousel"></div>
+          <button class="carousel-arrow next" data-carousel="reviews" aria-label="Siguiente">›</button>
+        </div>
+      </section>
+
+      <section class="content-section muted-section">
+        <div class="section-title-row">
+          <div>
+            <p class="eyebrow">Más para descubrir</p>
+            <h2>Películas seleccionadas</h2>
+          </div>
+          <label class="search-box">
+            <span>⌕</span>
+            <input id="movieSearch" type="search" placeholder="Buscar película..." />
+          </label>
+        </div>
+        <div class="movie-grid" id="reviewGrid"></div>
+      </section>
+    </section>
+
+    <section class="view" id="catalogo">
+      <div class="page-heading">
+        <p class="eyebrow">Dos épocas, un mismo lenguaje</p>
+        <h1>Cine clásico, retro y moderno</h1>
+        <p>Filtra la colección por época y abre cualquier película para conocer su importancia.</p>
+      </div>
+
+      <section class="content-section">
+        <div class="filter-row" id="catalogFilters">
+          <button class="filter-btn active" data-filter="todos">Todos</button>
+          <button class="filter-btn" data-filter="clasico">Clásico</button>
+          <button class="filter-btn" data-filter="retro">Retro</button>
+          <button class="filter-btn" data-filter="moderno">Moderno</button>
+        </div>
+        <div class="movie-grid large-grid" id="catalogGrid"></div>
+      </section>
+    </section>
+
+    <section class="view" id="historia">
+      <div class="page-heading">
+        <p class="eyebrow">Una máquina del tiempo cinematográfica</p>
+        <h1>Historia interactiva del cine</h1>
+        <p>Selecciona cada etapa para ver cómo cambiaron la tecnología, el lenguaje y la experiencia de ver películas.</p>
+      </div>
+
+      <section class="content-section history-layout">
+        <div class="timeline" id="timeline"></div>
+        <article class="history-panel" id="historyPanel">
+          <span class="history-year" id="historyYear"></span>
+          <h2 id="historyTitle"></h2>
+          <p id="historyText"></p>
+          <div class="history-facts" id="historyFacts"></div>
+          <div class="progress-wrap">
+            <span>Avance hacia el cine actual</span>
+            <div class="progress-bar"><div id="historyProgress"></div></div>
+          </div>
+        </article>
+      </section>
+    </section>
+
+    <section class="view" id="estrenos">
+      <div class="page-heading">
+        <p class="eyebrow">Próximamente en cines</p>
+        <h1>Estrenos que están por llegar</h1>
+        <p> haz click  para ver un adelanto. En celular, tócala una vez.</p>
+      </div>
+
+      <section class="content-section">
+        <div class="carousel-shell upcoming-shell">
+          <button class="carousel-arrow prev" data-carousel="upcoming" aria-label="Anterior">‹</button>
+          <div class="carousel-track" id="upcomingCarousel"></div>
+          <button class="carousel-arrow next" data-carousel="upcoming" aria-label="Siguiente">›</button>
+        </div>
+        <div class="preview-player" id="upcomingPreview">
+          <div>
+            <p class="eyebrow">Vista previa</p>
+            <h2>Selecciona un próximo estreno</h2>
+            <p>El tráiler aparecerá aquí.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section muted-section">
+        <div class="section-title-row">
+          <div>
+            <p class="eyebrow">Calendario</p>
+            <h2>Lista de próximos lanzamientos</h2>
+          </div>
+        </div>
+        <div class="release-list" id="releaseList"></div>
+        <p class="data-note">Las fechas pueden cambiar según el país y la distribuidora. La selección está preparada como ejemplo editable para un proyecto escolar.</p>
+      </section>
+    </section>
+
+    <section class="view detail-view" id="detalle">
+      <button class="back-btn" id="backBtn">← Volver</button>
+      <article class="movie-detail" id="movieDetail"></article>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <a class="brand footer-brand" href="#inicio"><span class="brand-mark">▶</span> CINE <strong>EN FOCO</strong></a>
+      <p>Una página de crítica, memoria cinematográfica y próximos estrenos.</p>
+    </div>
+    <p>Proyecto web realizado con HTML, CSS y JavaScript.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
